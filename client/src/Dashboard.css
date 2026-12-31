@@ -1,92 +1,138 @@
 
+* {
+  box-sizing: border-box;
+}
+
 .dashboard-container {
   min-height: 100vh;
-  background: #f1f5f9;
+  background: #f4f7fb;
+  font-family: Arial, sans-serif;
+  color: #1e293b;
 }
 
 .dashboard-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 20px 5%;
+  height: 75px;
   background: #ffffff;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  padding: 0 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
 }
 
 .dashboard-header h2 {
   color: #2563eb;
+  font-size: 25px;
+  font-weight: 700;
 }
 
-.dashboard-header button {
-  padding: 10px 20px;
-  background: #dc2626;
+.dashboard-header button,
+.dashboard-content > button {
+  background: #2563eb;
   color: white;
   border: none;
-  border-radius: 6px;
+  padding: 12px 22px;
+  border-radius: 8px;
   cursor: pointer;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+.dashboard-header button:hover,
+.dashboard-content > button:hover {
+  background: #1d4ed8;
+  transform: translateY(-2px);
 }
 
 .dashboard-content {
-  padding: 40px 5%;
+  max-width: 1200px;
+  margin: 35px auto;
+  padding: 0 25px;
 }
 
-.dashboard-content > h1 {
-  color: #1e293b;
-  margin-bottom: 10px;
+.dashboard-content h1 {
+  font-size: 30px;
+  margin-bottom: 8px;
 }
 
 .dashboard-content > p {
   color: #64748b;
-  margin-bottom: 30px;
+  margin-bottom: 25px;
 }
 
 .stats-container {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 20px;
+  margin: 30px 0;
 }
 
 .stat-card {
   background: white;
   padding: 25px;
   border-radius: 12px;
-  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.04);
+  border: 1px solid #e8edf5;
+  margin-bottom: 15px;
 }
 
 .stat-card h3 {
   color: #64748b;
   font-size: 15px;
+  font-weight: 500;
   margin-bottom: 15px;
 }
 
 .stat-card h2 {
   color: #2563eb;
   font-size: 30px;
+  margin: 0;
 }
 
 .recent-jobs {
-  margin-top: 35px;
-  padding: 30px;
   background: white;
+  padding: 25px;
   border-radius: 12px;
+  margin-top: 30px;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.04);
+  border: 1px solid #e8edf5;
 }
 
 .recent-jobs h2 {
   margin-bottom: 20px;
+  font-size: 21px;
 }
 
-.recent-jobs p {
-  color: #64748b;
+.recent-jobs .stat-card {
+  background: #f8fafc;
+  box-shadow: none;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 900px) {
   .stats-container {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 600px) {
+  .dashboard-header {
+    padding: 0 18px;
+  }
+
+  .dashboard-content {
+    padding: 0 15px;
+    margin-top: 25px;
+  }
+
+  .dashboard-content h1 {
+    font-size: 23px;
+  }
+
   .stats-container {
     grid-template-columns: 1fr;
+  }
+
+  .stat-card {
+    padding: 20px;
   }
 }
