@@ -2,54 +2,73 @@
 import { useState } from "react";
 import "./Login.css";
 
-function Login({ onRegister }) {
+function Login({ onRegister, onLoginSuccess }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
-  const handleLogin = (e) => {
+  const handleLogin = async (e) => {
     e.preventDefault();
 
-    console.log("Email:", email);
-    console.log("Password:", password);
+    try {
+      const response = await fetch(
+        "http://localhost:5000/api/auth/login",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ email, password }),
+        }
+      );
 
-    alert("Login button working!");
+      const data = await response.json();
+
+      if (!response.ok) {
+        alert(data.message);
+        return;
+      }
+
+      localStorage.setItem("token", data.token);
+      localStorage.setItem("user", JSON.stringify(data.user));
+
+      onLoginSuccess();
+
+    } catch (error) {
+      console.error("Login error:", error);
+      alert("Unable to connect to server");
+    }
   };
 
   return (
     <div className="login-container">
-      <div className="login-card">
-        <h1>JobTracker</h1>
-        <p>Welcome back! Login to your account.</p>
+      <form className="login-form" onSubmit={handleLogin}>
+        <h2>Welcome Back</h2>
 
-        <form onSubmit={handleLogin}>
-          <label>Email Address</label>
-          <input
-            type="email"
-            placeholder="Enter your email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            required
-          />
+        <input
+          type="email"
+          placeholder="Email Address"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          required
+        />
 
-          <label>Password</label>
-          <input
-            type="password"
-            placeholder="Enter your password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-          />
+        <input
+          type="password"
+          placeholder="Password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          required
+        />
 
-          <button type="submit">Login</button>
-        </form>
+        <button type="submit">Login</button>
 
         <p>
-  Don't have an account?
-  <button type="button" onClick={onRegister}>
-    Register
-  </button>
-</p>
-      </div>
+          Don't have an account?{" "}
+          <button type="button" onClick={onRegister}>
+            Register
+          </button>
+        </p>
+      </form>
     </div>
   );
 }

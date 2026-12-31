@@ -1,0 +1,92 @@
+
+.dashboard-container {
+  min-height: 100vh;
+  background: #f1f5f9;
+}
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 5%;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.dashboard-header h2 {
+  color: #2563eb;
+}
+
+.dashboard-header button {
+  padding: 10px 20px;
+  background: #dc2626;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.dashboard-content {
+  padding: 40px 5%;
+}
+
+.dashboard-content > h1 {
+  color: #1e293b;
+  margin-bottom: 10px;
+}
+
+.dashboard-content > p {
+  color: #64748b;
+  margin-bottom: 30px;
+}
+
+.stats-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.stat-card {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+
+.stat-card h3 {
+  color: #64748b;
+  font-size: 15px;
+  margin-bottom: 15px;
+}
+
+.stat-card h2 {
+  color: #2563eb;
+  font-size: 30px;
+}
+
+.recent-jobs {
+  margin-top: 35px;
+  padding: 30px;
+  background: white;
+  border-radius: 12px;
+}
+
+.recent-jobs h2 {
+  margin-bottom: 20px;
+}
+
+.recent-jobs p {
+  color: #64748b;
+}
+
+@media (max-width: 768px) {
+  .stats-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .stats-container {
+    grid-template-columns: 1fr;
+  }
+}
